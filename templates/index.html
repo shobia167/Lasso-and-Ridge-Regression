@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shobia_Practice — Regression Prediction Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="nav-logo">Shobia_Practice</span>
+                <span class="nav-label">Machine Learning Lab</span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero fade-up">
+            <div class="hero-content">
+                <span class="hero-badge">Regularized Regression Studio</span>
+                <h1>Regression<br>Prediction Studio</h1>
+                <p class="hero-subtitle">Compare Ridge and Lasso Regression Models</p>
+                <p class="hero-description">
+                    A modern machine learning experimentation environment for evaluating
+                    regularized regression algorithms using real-world advertising data.
+                </p>
+            </div>
+        </section>
+
+        <section class="model-section fade-up">
+            <div class="section-header">
+                <h2>Choose Regression Model</h2>
+                <p class="section-sub">Select a regularized regression algorithm</p>
+            </div>
+            <div class="model-cards">
+                <div class="model-card" data-model="ridge" data-selected="false">
+                    <div class="card-border"></div>
+                    <div class="card-indicator"></div>
+                    <div class="card-content">
+                        <span class="card-icon">R</span>
+                        <h3>Ridge Regression</h3>
+                        <p>L2 Regularization &mdash; Shrinks coefficients proportionally, retains all features.</p>
+                    </div>
+                </div>
+                <div class="model-card" data-model="lasso" data-selected="false">
+                    <div class="card-border"></div>
+                    <div class="card-indicator"></div>
+                    <div class="card-content">
+                        <span class="card-icon">L</span>
+                        <h3>Lasso Regression</h3>
+                        <p>L1 Regularization &mdash; Drives some coefficients to zero, performs feature selection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="input-section fade-up">
+            <div class="section-header">
+                <h2>Enter Advertisement Budgets</h2>
+                <p class="section-sub">Provide your media spend figures to predict sales</p>
+            </div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <div class="input-wrap">
+                        <input type="number" id="tv" class="input-field" placeholder=" " autocomplete="off" required>
+                        <label for="tv" class="input-label">TV Advertisement Budget</label>
+                        <span class="input-unit">$</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-wrap">
+                        <input type="number" id="radio" class="input-field" placeholder=" " autocomplete="off" required>
+                        <label for="radio" class="input-label">Radio Advertisement Budget</label>
+                        <span class="input-unit">$</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-wrap">
+                        <input type="number" id="newspaper" class="input-field" placeholder=" " autocomplete="off" required>
+                        <label for="newspaper" class="input-label">Newspaper Advertisement Budget</label>
+                        <span class="input-unit">$</span>
+                    </div>
+                </div>
+            </div>
+            <div class="submit-wrap">
+                <button id="predictBtn" class="btn-primary" disabled>
+                    <span class="btn-text">Generate Prediction</span>
+                    <span class="btn-loader"></span>
+                </button>
+                <p class="input-hint">Press <kbd>Enter</kbd> or click the button to predict</p>
+            </div>
+        </section>
+
+        <section class="result-section fade-up" id="resultSection" aria-hidden="true">
+            <div class="section-header">
+                <h2>Prediction Result</h2>
+                <p class="section-sub">Regression output based on your inputs</p>
+            </div>
+            <div class="result-card" id="resultCard">
+                <div class="result-model">
+                    <span class="result-model-label">Model</span>
+                    <span class="result-model-name" id="resultModel">—</span>
+                </div>
+                <div class="result-divider"></div>
+                <div class="result-value-wrap">
+                    <span class="result-value-label">Predicted Sales</span>
+                    <div class="result-value" id="resultValue">
+                        <span class="result-number" id="resultNumber">0.00</span>
+                    </div>
+                </div>
+                <div class="result-divider"></div>
+                <div class="result-status-wrap">
+                    <span class="result-status-dot" id="statusDot"></span>
+                    <span class="result-status-text" id="statusText">Awaiting Input</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section fade-up">
+            <div class="section-header">
+                <h2>Understanding Regularization</h2>
+                <p class="section-sub">How Ridge and Lasso regression improve model performance</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-icon">R</span>
+                        <h3>Ridge Regression</h3>
+                    </div>
+                    <span class="info-tag">L2 Regularization</span>
+                    <p class="info-desc">
+                        Adds a penalty proportional to the square of coefficient magnitudes.
+                        This reduces model complexity and prevents overfitting while retaining
+                        all predictor variables in the final model.
+                    </p>
+                    <ul class="info-features">
+                        <li>Reduces overfitting</li>
+                        <li>Retains all features</li>
+                        <li>Handles multicollinearity</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-icon">L</span>
+                        <h3>Lasso Regression</h3>
+                    </div>
+                    <span class="info-tag">L1 Regularization</span>
+                    <p class="info-desc">
+                        Adds a penalty proportional to the absolute value of coefficient
+                        magnitudes. This enables automatic feature selection by shrinking
+                        less important variables exactly to zero.
+                    </p>
+                    <ul class="info-features">
+                        <li>Automatic feature selection</li>
+                        <li>Sparse model outputs</li>
+                        <li>Interpretable results</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-brand">Shobia_Practice</span>
+            <span class="footer-tag">Machine Learning Regression Studio</span>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
